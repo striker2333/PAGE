@@ -115,21 +115,19 @@ parser.add_argument("--unlearn_method_name", type=str, default="Retrain",choices
 parser.add_argument("--unlearn_task", type=str, default="node",choices=["node", "edge","feature","client"])
 parser.add_argument("--edge_poison", type=bool, default=False)
 parser.add_argument("--unlearn_ratio", type=float, default=0.1)
+# PAGE settings
 parser.add_argument("--unlearn_lambda", type=float, default=1.0)
 parser.add_argument("--influenced_unlearn", type=bool, default=True)
 parser.add_argument("--influence_k", type=int, default=2)
 
 # FedEraser settings
 parser.add_argument("--unlearn_interval", type=int, default=1)
-
 # FedDM settings
 parser.add_argument("--num_timesteps", type=int, default=500)
-
 # RFPS settings
 parser.add_argument("--hop_k", type=int, default=2)
 parser.add_argument("--sample_k", type=int, default=10)
 parser.add_argument("--num_tokens", type=int, default=10)
-
 # MoDe settings
 parser.add_argument("--lambda_m", type=float, default=0.95)
 

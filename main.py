@@ -81,9 +81,7 @@ else:
     trainer = FGLTrainer(args)
     trainer.train()
     print("-"*10+"Start to Unlearn"+"-"*10)
-    # unlearn_manager = UnlearnManager(trainer)
-    # evaluation_result = unlearn_manager.unlearn()
-    
+
     for run in range(args.num_runs):
         print(f"Run {run+1}/{args.num_runs}")
         unlearn_manager = UnlearnManager(trainer)

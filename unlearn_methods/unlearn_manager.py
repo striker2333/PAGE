@@ -145,7 +145,6 @@ class UnlearnManager:
                 avg_mia_auc = self.evaluate_client_unlearn(sampled_clients)
             auc_kp_before = 0
             auc_kp = 0
-            print("-"*50)
         
         else:
             sampled_clients = sorted(random.sample(list(range(self.args.num_clients)), int(self.args.num_clients * self.args.client_frac)))
@@ -219,8 +218,6 @@ class UnlearnManager:
                 else:
                     avg_mia_auc = 0
                     auc_kp = 0
-            print("Delta AUC of KP",auc_kp_before,auc_kp,auc_kp_before-auc_kp)
-            print("-"*50)
         return evaluation_result,avg_mia_auc,avg_mia_auc_before,time_all,auc_kp_before-auc_kp
     
     def influence_select(self, client_id, sampled_clients):
