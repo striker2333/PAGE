@@ -4,7 +4,7 @@ import torch.nn.functional as F
 import torch.nn as nn
 from collections import defaultdict
 
-class FedGU():
+class PAGE():
     
     def __init__(self,args,model,device):
         self.args = args
@@ -41,13 +41,10 @@ class FedGU():
             pos_prototype = self.get_prototype(self.model,processed_data["data"], train_mask).squeeze()
             neg_prototype = self.get_prototype(self.model,processed_data["data"], unlearn_mask).squeeze()
 
-            # out_logits = F.log_softmax(logits, dim=-1)
-            # print(neg_prototype.shape,prototype_grad.shape)
             loss1 = F.cross_entropy(logits[train_mask], graph.y[train_mask].long())
             loss2 = F.mse_loss(pos_prototype, aggregated_global_prototype, reduction='mean')
             loss3 = F.mse_loss(neg_prototype, -prototype_grad, reduction='mean')
-            # loss3 = F.mse_loss(neg_prototype, noise_prototype, reduction='mean')
-            # print(loss1,loss2,loss3)
+
             loss =   loss1+ (loss2 +loss3) * l
             loss.backward()
             optim.step()
@@ -86,9 +83,7 @@ class FedGU():
             prototypes = torch.stack(prototypes, dim=0)
         else:
             prototypes = torch.empty((0, processed_data.x.shape[1]), device=self.device)
-        # self.message_pool["client_{}".format(self.client_id)] = {
-        #     "prototypes": prototypes,
-        # }
+
         return prototypes
     
     def client_unlearn(self,clients,server,unlearn_clients):

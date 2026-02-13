@@ -29,9 +29,9 @@ def load_method(args,model,device):
     elif unlearn_method_name == "FedEraser":
         from unlearn_methods.federaser import FedEraser
         return FedEraser(args,model,device)
-    elif unlearn_method_name == "FedGU":
-        from unlearn_methods.fedgu import FedGU
-        return FedGU(args,model,device)
+    elif unlearn_method_name == "PAGE":
+        from unlearn_methods.page import PAGE
+        return PAGE(args,model,device)
     elif unlearn_method_name == "FedLU":
         from unlearn_methods.fedlu import FedLU
         return FedLU(args,model,device)
@@ -170,7 +170,7 @@ class UnlearnManager:
                 # self.clients[client_id].unlearn_request()
                 start_time = time.process_time()
                 influenced_clients = None
-                if self.args.unlearn_method_name == "FedGU":
+                if self.args.unlearn_method_name == "PAGE":
                     influenced_clients,prototypes,aggregated_global_prototype = self.influence_select(client_id, sampled_clients)
                     unlearn_prototype = self.clients[client_id].get_prototype("unlearn")
                     prototype_grad = self.server.compute_multiclass_p_guide(unlearn_prototype,prototypes)

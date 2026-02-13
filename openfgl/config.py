@@ -111,7 +111,7 @@ parser.add_argument("--comm_cost", type=bool, default=False)
 parser.add_argument("--model_param", type=bool, default=False)
 
 # unealrn settings
-parser.add_argument("--unlearn_method_name", type=str, default="Retrain",choices=["Retrain","D2DGN","GIF","MEGU","FedGU"])
+parser.add_argument("--unlearn_method_name", type=str, default="Retrain",choices=["Retrain","D2DGN","GIF","MEGU","PAGE"])
 parser.add_argument("--unlearn_task", type=str, default="node",choices=["node", "edge","feature","client"])
 parser.add_argument("--edge_poison", type=bool, default=False)
 parser.add_argument("--unlearn_ratio", type=float, default=0.1)
